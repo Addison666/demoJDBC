@@ -6,7 +6,7 @@ public class FPVEditDto {
 
     private String name;
 
-    private String fc;
+    private String fcccc;
 
     public Long getId() {
         return id;
@@ -24,11 +24,11 @@ public class FPVEditDto {
         this.name = name;
     }
 
-    public String getFc() {
-        return fc;
+    public String getFcccc() {
+        return fcccc;
     }
 
-    public void setFc(String fc) {
-        this.fc = fc;
+    public void setFcccc(String fcccc) {
+        this.fcccc = fcccc;
     }
 }

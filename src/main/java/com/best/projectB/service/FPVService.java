@@ -4,11 +4,9 @@ import com.best.projectB.dao.FPVRepository;
 import com.best.projectB.dto.FPVDto;
 import com.best.projectB.dto.FPVEditDto;
 import com.best.projectB.entity.FPV;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -26,7 +24,7 @@ public class FPVService {
     public List<FPVEditDto> getAll(List<FPV> fpv) {
         return fpv.stream().map(value -> {
             FPVEditDto dto = new FPVEditDto();
-            dto.setFc(value.getFc());
+            dto.setFcccc(value.getFc());
             dto.setId(value.getId());
             dto.setName(value.getName());
             return dto;
@@ -58,16 +56,44 @@ public class FPVService {
 
 
     public String updateFPV(FPVEditDto dto) {
-
         FPV fpv = fpvRepository.findById(dto.getId()).orElse(new FPV());
         if (fpv.getId() == null) {
             throw new RuntimeException("无法更新！");
         }
 
-        fpv.setFc(dto.getFc());
+        fpv.setFc(dto.getFcccc());
         fpv.setName(dto.getName());
         fpvRepository.save(fpv);
 
         return "成功！";
     }
+
+
+    public FPV findOneById(Long id) {
+        FPV fpv = null;
+        if(fpv == null) {
+            throw new RuntimeException("id="+ id + "数据不存在!");
+        }
+        return fpv;
+    }
+
+    public List<FPV> selectAll(){
+        return fpvRepository.selectAll();
+    }
+
+    public FPV selectOneById(Long id){
+        return fpvRepository.selectExistedById(id);
+    }
+
+    public int updateNameById(FPV fpv){
+        Long id = fpv.getId();
+        String name = fpv.getName();
+        FPV fpv1 =fpvRepository.findById(id).orElse(null);
+
+        if(fpv1 == null) {
+            throw new RuntimeException("数据不存在"+"id="+fpv.getId());
+        }
+        return fpvRepository.updateNameById(name,id);
+    }
+
 }
