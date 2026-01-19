@@ -18,7 +18,7 @@ public interface FPVRepository extends JpaRepository<FPV, Long>, JpaSpecificatio
 
     @Transactional
     @Modifying(clearAutomatically = true)
-    @Query(value = "update fpv_01  SET name = ?1 where id = ?2 ")
+    @Query(value = "update fpv_01  SET name = ?1 where id = ?2 ", nativeQuery = true)
     public int updateNameById(String name, Long id);
 
 

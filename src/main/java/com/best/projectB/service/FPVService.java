@@ -7,6 +7,7 @@ import com.best.projectB.entity.FPV;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -22,6 +23,14 @@ public class FPVService {
     }
 
     public List<FPVEditDto> getAll(List<FPV> fpv) {
+        List<FPVEditDto> dtos = new ArrayList<>();
+        for(int i = 0 ; i< fpv.size(); i ++) {
+            FPVEditDto dto = new FPVEditDto();
+
+            dto.setId(fpv.get(i).getId());
+            dto.setName(fpv.get(i).getName());
+        }
+
         return fpv.stream().map(value -> {
             FPVEditDto dto = new FPVEditDto();
             dto.setFcccc(value.getFc());

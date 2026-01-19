@@ -3,24 +3,27 @@ package com.best.projectB.controller;
 
 import com.best.projectB.dto.FPVDto;
 import com.best.projectB.dto.FPVEditDto;
-import com.best.projectB.dto.User;
 import com.best.projectB.entity.FPV;
 import com.best.projectB.service.FPVService;
+import com.best.projectB.utils.JsonResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 @RestController
-public class HelloWorldController {
+public class FPVController {
 
     @Autowired
     private FPVService service;
 
     @GetMapping("hello")
     public Map<String,String> getHello() {
-        return Map.of("a","b");
+        Map<String,String> map = new HashMap<>();
+        map.put("bbb","helloWorld");
+        return map;
     }
 
     @GetMapping("fpvs")
@@ -34,8 +37,8 @@ public class HelloWorldController {
     }
 
     @PostMapping("fpv/create")
-    public String createFPV(@RequestBody FPVDto dto) {
-        return service.createFPV(dto);
+    public JsonResponse<String> createFPV(@RequestBody FPVDto dto) {
+         return new JsonResponse().OK(() -> service.createFPV(dto));
     }
 
     @PutMapping("fpv/edit")
@@ -48,10 +51,7 @@ public class HelloWorldController {
         return service.findOneById(id);
     }
 
-    @PostMapping("login")
-    public Map<String,String> login(@RequestBody User user) {
-        return Map.of("a","token");
-    }
+
 
     @GetMapping("fpv/all")
     public List<FPV> getAll() {
@@ -67,4 +67,8 @@ public class HelloWorldController {
     public int edit(@RequestBody FPV fpv){
         return service.updateNameById(fpv);
     }
+
+
+
+
 }
