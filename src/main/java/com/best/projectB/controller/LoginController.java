@@ -1,6 +1,13 @@
 package com.best.projectB.controller;
 
 import com.best.projectB.dto.User;
+import com.best.projectB.dto.UserDto;
+import com.best.projectB.dto.UserInfo;
+import com.best.projectB.dto.UserInfoDto;
+import com.best.projectB.service.UserInfoService;
+import com.best.projectB.utils.JsonResponse;
+import com.best.projectB.utils.Result;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -8,6 +15,9 @@ import java.util.Map;
 
 @RestController
 public class LoginController {
+
+    @Autowired
+    private UserInfoService userInfoService;
 
     @PostMapping("login")
     public Map<String, String> login(@RequestBody User user) {
@@ -31,5 +41,12 @@ public class LoginController {
             return userInfo;
         } else
             return new UserInfo();
+    }
+
+
+    @PostMapping("v1/login")
+    public Result<UserDto> login(@RequestBody UserInfoDto dto) {
+        UserDto userDto = userInfoService.login(dto.getUsername(), dto.getPassword());
+        return new Result<>(userDto, Result.SUCCESS);
     }
 }
