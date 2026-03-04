@@ -6,6 +6,7 @@ import com.best.projectB.dto.UserInfo;
 import com.best.projectB.dto.UserInfoDto;
 import com.best.projectB.service.UserInfoService;
 import com.best.projectB.utils.JsonResponse;
+import com.best.projectB.utils.JwtUtil;
 import com.best.projectB.utils.Result;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -18,6 +19,9 @@ public class LoginController {
 
     @Autowired
     private UserInfoService userInfoService;
+
+    @Autowired
+    private JwtUtil jwtUtil;
 
     @PostMapping("login")
     public Map<String, String> login(@RequestBody User user) {
@@ -48,5 +52,15 @@ public class LoginController {
     public Result<UserDto> login(@RequestBody UserInfoDto dto) {
         UserDto userDto = userInfoService.login(dto.getUsername(), dto.getPassword());
         return new Result<>(userDto, Result.SUCCESS);
+    }
+
+    @GetMapping("token")
+    public String generateToken(@RequestParam String userName, String userId){
+        return jwtUtil.generateToken(userName,userId);
+    }
+
+    @GetMapping("deToken")
+    public Map<String, String> token(@RequestParam String token){
+        return jwtUtil.getInfo(token);
     }
 }
