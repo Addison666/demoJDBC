@@ -4,16 +4,26 @@ package com.best.projectB.controller;
 import com.best.projectB.dto.FPVDto;
 import com.best.projectB.dto.FPVEditDto;
 import com.best.projectB.entity.FPV;
+import com.best.projectB.exception.FPVNotFoundException;
 import com.best.projectB.service.FPVService;
 import com.best.projectB.utils.JsonResponse;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.util.StringUtils;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 @RestController
+
 public class FPVController {
 
     @Autowired
@@ -32,6 +42,7 @@ public class FPVController {
     }
 
     @GetMapping("fpv/id")
+
     public FPV getFPVById(@RequestParam Long id) {
         return service.getFPVById(id);
     }
@@ -68,6 +79,27 @@ public class FPVController {
         return service.updateNameById(fpv);
     }
 
+
+    @GetMapping("get/fpv")
+    public String getFPV(@RequestParam Long id) {
+        if(id ==1) {
+            throw new FPVNotFoundException("fpv 丢失");
+        }
+        return "hello";
+    }
+
+    @PostMapping("/upload")
+    public ResponseEntity<String> uploadFile(@RequestParam("file") MultipartFile file) throws IOException {
+        String fileName = StringUtils.cleanPath(file.getOriginalFilename()); // 获取文件名，并清理文件名以防止安全问题（如路径穿越）
+        try {
+            Path path = Paths.get("" + fileName);
+            Files.createDirectories(path.getParent()); // 确保父目录存在
+            Files.copy(file.getInputStream(), path, java.nio.file.StandardCopyOption.REPLACE_EXISTING); // 替换现有文件（如果有）
+            return ResponseEntity.ok("File uploaded successfully: " + fileName); // 返回成功消息
+        } catch (IOException e) {
+            return ResponseEntity.status(500).body("Could not upload the file: " + fileName); // 返回错误消息
+        }
+    }
 
 
 

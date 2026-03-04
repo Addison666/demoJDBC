@@ -43,7 +43,7 @@ public class FPVService {
     }
 
     public FPV getFPVById(Long id) {
-        FPV fpv;
+        FPV fpv= null;
         try {
             fpv = fpvRepository.findById(id).orElseThrow();
         } catch (Exception ex) {

@@ -4,6 +4,7 @@ package com.best.projectB.service;
 import com.best.projectB.dao.UserInfoRepository;
 import com.best.projectB.dto.UserDto;
 import com.best.projectB.entity.UserInfo;
+import com.best.projectB.exception.UserNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -18,11 +19,11 @@ public class UserInfoService {
 
         UserInfo info = userInfoRepository.getUserByName(username);
         if(info == null) {
-            throw new RuntimeException("用户不存在!");
+            throw new UserNotFoundException("用户不存在!");
         }
 
         if(!info.getPassword().equals(password)){
-            throw new RuntimeException("密码错误");
+            throw new UserNotFoundException("密码错误");
         }
         UserDto dto = new UserDto();
 
