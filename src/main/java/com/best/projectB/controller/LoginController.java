@@ -5,7 +5,6 @@ import com.best.projectB.dto.UserDto;
 import com.best.projectB.dto.UserInfo;
 import com.best.projectB.dto.UserInfoDto;
 import com.best.projectB.service.UserInfoService;
-import com.best.projectB.utils.JsonResponse;
 import com.best.projectB.utils.JwtUtil;
 import com.best.projectB.utils.Result;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -52,6 +51,12 @@ public class LoginController {
     public Result<UserDto> login(@RequestBody UserInfoDto dto) {
         UserDto userDto = userInfoService.login(dto.getUsername(), dto.getPassword());
         return new Result<>(userDto, Result.SUCCESS);
+    }
+
+    @PostMapping("v2/login")
+    public Result<String> loginV2(@RequestBody UserInfoDto dto) {
+        String token = userInfoService.loginV2(dto.getUsername(), dto.getPassword());
+        return new Result<>(token, Result.SUCCESS);
     }
 
     @GetMapping("token")

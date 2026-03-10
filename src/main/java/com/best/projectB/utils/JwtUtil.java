@@ -26,12 +26,21 @@ public class JwtUtil {
         return claimsResolver.apply(claims);
     }
 
+    public String validateToken(String token){
+        String username = extractUsername(token);
+        if(username != null){
+            return username;
+        }
+        throw new RuntimeException("token 不合法！");
+    }
+
     public Map<String,String> getInfo(String token) {
        Claims claims =  extractAllClaims(token);
        String sub = claims.getSubject();
        Map<String,String> map = new HashMap<>();
        map.put("sub",sub);
        map.put("userId", String.valueOf(claims.get("userId")));
+       map.put("userName", String.valueOf(claims.get("userName")));
        return map;
     }
 
@@ -48,13 +57,15 @@ public class JwtUtil {
     public String generateToken(String username, String userId) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("userId",userId);
+        claims.put("userName", username);
         return createToken(claims, username);
     }
 
     // 根据用户信息生成token的方法
     private String createToken(Map<String, Object> claims, String subject) {
         return Jwts.builder()
-                   .setClaims(claims)
+                .addClaims(claims)
+//                   .setClaims(claims)
                    .setSubject(subject)
                    .setIssuedAt(new Date(System.currentTimeMillis()))
                    .setExpiration(new Date(System.currentTimeMillis() + expirationTime)) // 设置过期时间

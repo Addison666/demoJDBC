@@ -78,13 +78,13 @@ public class FPVService {
     }
 
 
-    public FPV findOneById(Long id) {
-        FPV fpv = findOneById(id);
-        if(fpv == null) {
-            throw new RuntimeException("id="+ id + "数据不存在!");
-        }
-        return fpv;
-    }
+//    public FPV findOneById(Long id) {
+//        FPV fpv = findOneById(id);
+//        if(fpv == null) {
+//            throw new RuntimeException("id="+ id + "数据不存在!");
+//        }
+//        return fpv;
+//    }
 
     public List<FPV> selectAll(){
         return fpvRepository.selectAll();

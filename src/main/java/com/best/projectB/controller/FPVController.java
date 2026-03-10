@@ -8,6 +8,7 @@ import com.best.projectB.exception.FPVNotFoundException;
 import com.best.projectB.service.FPVService;
 import com.best.projectB.utils.JsonResponse;
 
+import com.best.projectB.utils.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.StringUtils;
@@ -28,6 +29,9 @@ public class FPVController {
 
     @Autowired
     private FPVService service;
+
+    @Autowired
+    JwtUtil jwtUtil;
 
     @GetMapping("hello")
     public Map<String,String> getHello() {
@@ -59,7 +63,7 @@ public class FPVController {
     @GetMapping("fpv/one")
     @CrossOrigin(origins = "*")
     public FPV findOneById(@RequestParam Long id) {
-        return service.findOneById(id);
+        return service.getFPVById(id);
     }
 
 
@@ -101,6 +105,13 @@ public class FPVController {
         }
     }
 
-
+    @GetMapping("v2/fpvs")
+    public List<FPVEditDto> getV2FPVs(@RequestParam String token) {
+        if(token == null || token.equals("")) {
+            throw new RuntimeException("token not null!");
+        }
+        jwtUtil.extractUsername(token);
+        return service.getFPVs();
+    }
 
 }
