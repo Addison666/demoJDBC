@@ -1,6 +1,8 @@
 package com.best.projectB.config;
 
 import com.best.projectB.utils.JwtTokenUtil;
+import com.best.projectB.utils.UserContext;
+import com.best.projectB.utils.UserInfo;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.jspecify.annotations.Nullable;
@@ -15,7 +17,14 @@ public class MyInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         String token = request.getHeader("Access_token");
-        JwtTokenUtil.validateToken(token);
+//        String username = JwtTokenUtil.validateToken(token);
+        Map<String, String> map = JwtTokenUtil.getInfo(token);
+        Long id = Long.valueOf(map.get("userId"));
+        String username = map.get("userName");
+        UserInfo userInfo = new UserInfo();
+        userInfo.setId(id);
+        userInfo.setUsername(username);
+        UserContext.setUser(userInfo);
         return HandlerInterceptor.super.preHandle(request, response, handler);
     }
 
@@ -29,4 +38,9 @@ public class MyInterceptor implements HandlerInterceptor {
         HandlerInterceptor.super.postHandle(request, response, handler, modelAndView);
     }
 
+    @Override
+    public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, @Nullable Exception ex) throws Exception {
+        UserContext.clearUser();
+        HandlerInterceptor.super.afterCompletion(request, response, handler, ex);
+    }
 }
