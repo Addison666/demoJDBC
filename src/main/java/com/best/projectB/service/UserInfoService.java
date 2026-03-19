@@ -2,8 +2,10 @@ package com.best.projectB.service;
 
 
 import com.best.projectB.dao.UserInfoRepository;
+import com.best.projectB.dao.UserRoleRepository;
 import com.best.projectB.dto.UserDto;
 import com.best.projectB.entity.UserInfo;
+import com.best.projectB.entity.UserRole;
 import com.best.projectB.exception.UserNotFoundException;
 import com.best.projectB.utils.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +20,9 @@ public class UserInfoService {
     JwtUtil jwtUtil;
     @Autowired
     private UserInfoRepository userInfoRepository;
+
+    @Autowired
+    private UserRoleRepository roleRepository;
 
     public UserDto login(String username, String password) {
 
@@ -47,7 +52,11 @@ public class UserInfoService {
             throw new UserNotFoundException("密码错误");
         }
 
-        String token = jwtUtil.generateToken(info.getUsername(),String.valueOf(info.getId()));
+        UserRole role = roleRepository.getRoleByUserID(info.getId());
+
+        String r = role.getRole();
+
+        String token = jwtUtil.generateToken(info.getUsername(),String.valueOf(info.getId()), r);
         return token;
     }
 

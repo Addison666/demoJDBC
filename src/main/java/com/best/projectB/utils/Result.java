@@ -12,6 +12,11 @@ public class Result<T> {
 
     private int code;
 
+    public Result(String message) {
+        this.message = message;
+        this.code = 200;
+    }
+
     public Result(T data, String message) {
         this.data = data;
         this.message = message;

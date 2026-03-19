@@ -14,7 +14,7 @@ public class OpenApiConfig {
     @Bean
     public OperationCustomizer addCustomGlobalHeader() {
         return (Operation operation, HandlerMethod handlerMethod) -> {
-            Parameter headerParameter = new Parameter().in(ParameterIn.HEADER.toString()).required(true).name("Access_token");
+            Parameter headerParameter = new Parameter().in(ParameterIn.HEADER.toString()).required(false).name("Access_token");
             operation.addParametersItem(headerParameter);
             return operation;
         };

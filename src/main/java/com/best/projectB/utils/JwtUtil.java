@@ -61,6 +61,15 @@ public class JwtUtil {
         return createToken(claims, username);
     }
 
+    public String generateToken(String username, String userId, String role) {
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("userId",userId);
+        claims.put("userName", username);
+        claims.put("role", role);
+        return createToken(claims, username);
+    }
+
+
     // 根据用户信息生成token的方法
     private String createToken(Map<String, Object> claims, String subject) {
         return Jwts.builder()

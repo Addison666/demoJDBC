@@ -68,4 +68,9 @@ public class LoginController {
     public Map<String, String> token(@RequestParam String token){
         return jwtUtil.getInfo(token);
     }
+    @PostMapping("v2/logout")
+    public Result<String> logout() {
+        return new Result<>("登出成功", Result.SUCCESS);
+    }
+
 }

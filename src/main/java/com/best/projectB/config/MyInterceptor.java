@@ -9,18 +9,43 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.ModelAndView;
 
+import java.util.HashMap;
 import java.util.Map;
 
 public class MyInterceptor implements HandlerInterceptor {
 
 
+    private Map mapRole;
+
+    public MyInterceptor(Map map) {
+        this.mapRole = map;
+    }
+
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+
         String token = request.getHeader("Access_token");
-//        String username = JwtTokenUtil.validateToken(token);
         Map<String, String> map = JwtTokenUtil.getInfo(token);
         Long id = Long.valueOf(map.get("userId"));
         String username = map.get("userName");
+        String role = map.get("userRole");
+        String rule = (String)mapRole.get(role);
+        if(rule == null) {
+            throw new RuntimeException("准备报警了！");
+        }
+
+        if("/*".equals(rule)){
+            UserInfo userInfo = new UserInfo();
+            userInfo.setId(id);
+            userInfo.setUsername(username);
+            UserContext.setUser(userInfo);
+            return HandlerInterceptor.super.preHandle(request, response, handler);
+        }
+
+        if(!rule.contains(request.getServletPath())){
+            throw new RuntimeException("没权限访问");
+        }
+
         UserInfo userInfo = new UserInfo();
         userInfo.setId(id);
         userInfo.setUsername(username);

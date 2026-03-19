@@ -43,6 +43,7 @@ public class JwtTokenUtil {
         map.put("sub",sub);
         map.put("userId", String.valueOf(claims.get("userId")));
         map.put("userName", String.valueOf(claims.get("userName")));
+        map.put("userRole",(String)claims.get("role"));
         return map;
     }
 
